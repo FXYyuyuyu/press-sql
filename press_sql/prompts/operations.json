@@ -1,0 +1,567 @@
+{
+  "catalog": [
+    {
+      "comp": "WHERE",
+      "usage": "keep only rows that satisfy a condition stated in the question (a value, a comparison, a pattern)",
+      "cues": [
+        "named",
+        "whose",
+        "after",
+        "keep",
+        "higher",
+        "tell"
+      ],
+      "examples": [
+        {
+          "db": "wedding",
+          "q": "Show all people whose age is below 25.",
+          "sql": "SELECT * FROM people WHERE age < 25"
+        },
+        {
+          "db": "formula_1",
+          "q": "What are all the races held after 2014?",
+          "sql": "SELECT * FROM races WHERE year > 2014"
+        },
+        {
+          "db": "wine_1",
+          "q": "show the name of the wines with scores higher than 90.",
+          "sql": "SELECT Name FROM WINE WHERE Score > 90"
+        }
+      ]
+    },
+    {
+      "comp": "JOIN",
+      "usage": "combine two tables through a foreign key when the question mentions attributes of both",
+      "cues": [
+        "corresponding",
+        "made",
+        "he",
+        "had",
+        "times",
+        "customer"
+      ],
+      "examples": [
+        {
+          "db": "soccer_2",
+          "q": "What are the name of the colleges that had students participate in tryouts?",
+          "sql": "SELECT T1.cName FROM college AS T1 JOIN tryout AS T2 ON T1.cName = T2.cName"
+        },
+        {
+          "db": "match_season",
+          "q": "List the college and the corresponding team name.",
+          "sql": "SELECT college,name FROM match_season AS T1 JOIN team AS T2 ON T1.Team = T2.Team_id"
+        },
+        {
+          "db": "store_1",
+          "q": "What are the invoices of each customer?",
+          "sql": "SELECT *, T2.total FROM customers AS T1 JOIN invoices AS T2 ON T2.customer_id = T1.id"
+        }
+      ]
+    },
+    {
+      "comp": "COUNT",
+      "usage": "count rows (\"how many\", \"number of\")",
+      "cues": [
+        "there",
+        "many",
+        "count",
+        "times",
+        "how",
+        "unique"
+      ],
+      "examples": [
+        {
+          "db": "wine_1",
+          "q": "how many wines are there?",
+          "sql": "SELECT count(*) FROM WINE"
+        },
+        {
+          "db": "film_rank",
+          "q": "How many films are there?",
+          "sql": "SELECT COUNT(*) FROM FILM"
+        },
+        {
+          "db": "ship_mission",
+          "q": "How many ships are there?",
+          "sql": "SELECT COUNT(*) FROM ship"
+        }
+      ]
+    },
+    {
+      "comp": "GROUP BY",
+      "usage": "one output row per group (\"for each / per / every X\") together with an aggregate",
+      "cues": [
+        "count",
+        "times",
+        "number",
+        "common",
+        "two",
+        "corresponding"
+      ],
+      "examples": [
+        {
+          "db": "architecture",
+          "q": "Count the number of mill types.",
+          "sql": "SELECT count(*) FROM mill GROUP BY TYPE"
+        },
+        {
+          "db": "inn_1",
+          "q": "For each room, count how many times it was booked.",
+          "sql": "SELECT count(*) FROM Reservations GROUP BY Room"
+        },
+        {
+          "db": "race_track",
+          "q": "For each class, show the number of races for each.",
+          "sql": "SELECT CLASS, count(*) FROM race GROUP BY CLASS"
+        }
+      ]
+    },
+    {
+      "comp": "ORDER BY",
+      "usage": "sort the result (\"sorted / ordered / in descending order\", or a superlative with LIMIT)",
+      "cues": [
+        "descending",
+        "sort",
+        "ascending",
+        "common",
+        "order",
+        "most"
+      ],
+      "examples": [
+        {
+          "db": "ship_1",
+          "q": "Sort captains records by age.",
+          "sql": "SELECT * from captain order by age"
+        },
+        {
+          "db": "soccer_2",
+          "q": "Order the information on tryouts by college name",
+          "sql": "SELECT * FROM tryout ORDER BY cName"
+        },
+        {
+          "db": "bike_1",
+          "q": "Order the trips by duration, ascending.",
+          "sql": "SELECT * FROM trip ORDER BY duration"
+        }
+      ]
+    },
+    {
+      "comp": "LIMIT",
+      "usage": "keep only the first rows after sorting (a superlative: \"the most / least / highest / top N\")",
+      "cues": [
+        "common",
+        "most",
+        "largest",
+        "highest",
+        "has",
+        "top"
+      ],
+      "examples": [
+        {
+          "db": "city_record",
+          "q": "Which city has the smallest GDP?",
+          "sql": "SELECT City FROM CITY ORDER BY gdp ASC LIMIT 1"
+        },
+        {
+          "db": "wine_1",
+          "q": "what is the name of the highest rated wine?",
+          "sql": "SELECT Name FROM WINE ORDER BY Score DESC LIMIT 1"
+        },
+        {
+          "db": "scientist_1",
+          "q": "find the name of the project that has taken the most time.",
+          "sql": "SELECT name FROM projects ORDER BY hours DESC LIMIT 1"
+        }
+      ]
+    },
+    {
+      "comp": "AVG",
+      "usage": "average value",
+      "cues": [
+        "average",
+        "minimum",
+        "age",
+        "price",
+        "maximum",
+        "amount"
+      ],
+      "examples": [
+        {
+          "db": "city_record",
+          "q": "What is the average GDP among all cities?",
+          "sql": "SELECT AVG(GDP) FROM city"
+        },
+        {
+          "db": "wine_1",
+          "q": "Find the average price of wines.",
+          "sql": "SELECT avg(price) FROM wine"
+        },
+        {
+          "db": "network_2",
+          "q": "What is the average age of all people?",
+          "sql": "SELECT avg(age) FROM person"
+        }
+      ]
+    },
+    {
+      "comp": "NESTED IN (SELECT ...)",
+      "usage": "use the result of an inner query as a set or a value (IN (SELECT ...))",
+      "cues": [
+        "not",
+        "greater",
+        "any",
+        "higher",
+        "than",
+        "average"
+      ],
+      "examples": [
+        {
+          "db": "scientist_1",
+          "q": "find the names of scientists who are assigned to any project.",
+          "sql": "SELECT Name FROM scientists WHERE ssn IN (SELECT scientist FROM AssignedTo)"
+        },
+        {
+          "db": "small_bank_1",
+          "q": "How many accounts have savings balances greater than the average savings balance?",
+          "sql": "SELECT count(*) FROM savings where balance > (SELECT avg(balance) FROM savings)"
+        },
+        {
+          "db": "school_bus",
+          "q": "How many schools do not have a school bus?",
+          "sql": "SELECT COUNT(*) FROM school WHERE school_id NOT IN (SELECT school_id FROM school_bus)"
+        }
+      ]
+    },
+    {
+      "comp": "HAVING",
+      "usage": "a condition on a group aggregate (\"with at least / more than N ...\")",
+      "cues": [
+        "two",
+        "more",
+        "least",
+        "than",
+        "have",
+        "only"
+      ],
+      "examples": [
+        {
+          "db": "flight_4",
+          "q": "which cities have more than 3 airports?",
+          "sql": "SELECT city FROM airports GROUP BY city HAVING count(*) > 3"
+        },
+        {
+          "db": "allergy_1",
+          "q": "Who has at least two allergies?",
+          "sql": "SELECT * FROM Has_allergy GROUP BY StuID HAVING count(*) >= 2"
+        },
+        {
+          "db": "department_store",
+          "q": "Which products were ordered more than three times?",
+          "sql": "SELECT * FROM Order_Items GROUP BY product_id HAVING count(*) > 3"
+        }
+      ]
+    },
+    {
+      "comp": "COUNT DISTINCT",
+      "usage": "count different values (\"how many different ...\")",
+      "cues": [
+        "unique",
+        "different",
+        "there",
+        "distinct",
+        "many",
+        "how"
+      ],
+      "examples": [
+        {
+          "db": "network_2",
+          "q": "How many distinct jobs do the people have?",
+          "sql": "SELECT count(DISTINCT job) FROM person"
+        },
+        {
+          "db": "school_bus",
+          "q": "How many different types of schools are there?",
+          "sql": "SELECT COUNT(DISTINCT TYPE) FROM school"
+        },
+        {
+          "db": "music_2",
+          "q": "How many songs are there?",
+          "sql": "SELECT count(DISTINCT title) FROM songs"
+        }
+      ]
+    },
+    {
+      "comp": "MAX",
+      "usage": "largest value",
+      "cues": [
+        "maximum",
+        "minimum",
+        "highest",
+        "average"
+      ],
+      "examples": [
+        {
+          "db": "coffee_shop",
+          "q": "what is the highest score for all shops?",
+          "sql": "SELECT max(score) FROM shop"
+        },
+        {
+          "db": "music_1",
+          "q": "What is the maximum rating for all the songs?",
+          "sql": "SELECT max(rating) FROM song"
+        },
+        {
+          "db": "bike_1",
+          "q": "What is the highest latitude of any station?",
+          "sql": "SELECT max(lat) from station"
+        }
+      ]
+    },
+    {
+      "comp": "SUM",
+      "usage": "total value",
+      "cues": [
+        "total",
+        "amount",
+        "has"
+      ],
+      "examples": [
+        {
+          "db": "loan_1",
+          "q": "what is the total amount of all loans?",
+          "sql": "SELECT sum(amount) FROM loan"
+        },
+        {
+          "db": "race_track",
+          "q": "What is the total seating numbers from the track?",
+          "sql": "SELECT sum(seating) FROM track"
+        },
+        {
+          "db": "csu_1",
+          "q": "What is the total number of degrees conferred?",
+          "sql": "SELECT SUM(Degrees) FROM degrees"
+        }
+      ]
+    },
+    {
+      "comp": "NOT IN (SELECT ...)",
+      "usage": "exclude entities that appear in another relation (\"do not have / never / without\")",
+      "cues": [
+        "not",
+        "any",
+        "have",
+        "ids"
+      ],
+      "examples": [
+        {
+          "db": "school_bus",
+          "q": "How many schools do not have a school bus?",
+          "sql": "SELECT COUNT(*) FROM school WHERE school_id NOT IN (SELECT school_id FROM school_bus)"
+        },
+        {
+          "db": "tracking_software_problems",
+          "q": "How many products do not have any problems?",
+          "sql": "SELECT count(*) FROM product where product_id not in (SELECT product_id FROM problems)"
+        },
+        {
+          "db": "customer_complaints",
+          "q": "Which product ids have never been complained about?",
+          "sql": "SELECT product_id FROM products WHERE product_id NOT IN (SELECT product_id FROM complaints)"
+        }
+      ]
+    },
+    {
+      "comp": "INTERSECT",
+      "usage": "rows that satisfy both queries (\"both A and B\")",
+      "cues": [
+        "both",
+        "less",
+        "among",
+        "ones",
+        "have",
+        "than"
+      ],
+      "examples": [
+        {
+          "db": "medicine_enzyme_interaction",
+          "q": "Which medicine id can interact both as 'inhibitor' and as 'activitor'?",
+          "sql": "SELECT medicine_id from medicine_enzyme_interaction WHERE interaction_type = 'inhibitor' INTERSECT SELECT medicine_id from medicine_enzyme_interaction WHERE interaction_type = 'activitor'"
+        }
+      ]
+    },
+    {
+      "comp": "COMPARE WITH SUBQUERY",
+      "usage": "compare with a value computed by an inner query (\"above the average\", \"older than the oldest ...\")",
+      "cues": [
+        "higher",
+        "than",
+        "whose",
+        "average",
+        "more",
+        "find"
+      ],
+      "examples": [
+        {
+          "db": "small_bank_1",
+          "q": "How many accounts have savings balances greater than the average savings balance?",
+          "sql": "SELECT count(*) FROM savings where balance > (SELECT avg(balance) FROM savings)"
+        },
+        {
+          "db": "protein_institute",
+          "q": "How many buildings have height abouve average?",
+          "sql": "SELECT count(*) FROM building WHERE height_feet > (SELECT avg(height_feet) FROM building)"
+        },
+        {
+          "db": "allergy_1",
+          "q": "Who is the oldest student?",
+          "sql": "SELECT * FROM Student WHERE age = (SELECT max(age) FROM Student)"
+        }
+      ]
+    },
+    {
+      "comp": "EXCEPT",
+      "usage": "rows of the first query that are not in the second (\"but not\", \"except\")",
+      "cues": [
+        "not",
+        "any",
+        "ids",
+        "have",
+        "names"
+      ],
+      "examples": [
+        {
+          "db": "ship_1",
+          "q": "Which ship ids are not in the captain records?",
+          "sql": "SELECT ship_id FROM ship EXCEPT SELECT ship_id FROM captain"
+        },
+        {
+          "db": "driving_school",
+          "q": "Which customer ids have no payment history?",
+          "sql": "SELECT customer_id from customers EXCEPT SELECT customer_id from Customer_Payments"
+        },
+        {
+          "db": "soccer_2",
+          "q": "What schools have players that tried out for the mid position but not as goalies?",
+          "sql": "SELECT cName FROM tryout WHERE pPos = 'mid' EXCEPT SELECT cName FROM tryout WHERE pPos = 'goalie'"
+        }
+      ]
+    },
+    {
+      "comp": "MIN",
+      "usage": "smallest value",
+      "cues": [
+        "minimum",
+        "lowest",
+        "maximum",
+        "average"
+      ],
+      "examples": [
+        {
+          "db": "wine_1",
+          "q": "find the lowest price of all wines.",
+          "sql": "SELECT min(Price) FROM WINE"
+        },
+        {
+          "db": "network_2",
+          "q": "What is the minimum age?",
+          "sql": "SELECT min(age) FROM person"
+        },
+        {
+          "db": "allergy_1",
+          "q": "What is the minimum age of the students?",
+          "sql": "SELECT min(age) FROM Student"
+        }
+      ]
+    },
+    {
+      "comp": "UNION",
+      "usage": "rows of either query (\"A or B\" over different conditions)",
+      "cues": [],
+      "examples": []
+    }
+  ],
+  "followup": {
+    "JOIN": [
+      "made",
+      "have been",
+      "corresponding",
+      "he"
+    ],
+    "ORDER BY": [
+      "descending",
+      "sort",
+      "alphabetical order",
+      "ascending",
+      "most common",
+      "greatest",
+      "least number"
+    ],
+    "LIMIT": [
+      "has the most",
+      "least number",
+      "most common",
+      "one has",
+      "popular",
+      "most number",
+      "largest"
+    ],
+    "INTERSECT": [
+      "both"
+    ],
+    "COUNT": [
+      "many are there",
+      "count the number",
+      "how many",
+      "unique",
+      "most common",
+      "times",
+      "than one"
+    ],
+    "GROUP BY": [
+      "count the number",
+      "than one",
+      "most common",
+      "popular"
+    ],
+    "HAVING": [
+      "than one",
+      "least two",
+      "have at least",
+      "have more than"
+    ],
+    "AVG": [
+      "average age"
+    ],
+    "MAX": [
+      "maximum",
+      "minimum"
+    ],
+    "MIN": [
+      "minimum"
+    ],
+    "SUM": [
+      "total"
+    ],
+    "COUNT DISTINCT": [
+      "unique"
+    ],
+    "WHERE": [
+      "than the average",
+      "word",
+      "keep",
+      "after",
+      "whose",
+      "named",
+      "no"
+    ],
+    "NOT IN (SELECT ...)": [
+      "no"
+    ],
+    "NESTED IN (SELECT ...)": [
+      "than the average"
+    ],
+    "COMPARE WITH SUBQUERY": [
+      "than the average"
+    ]
+  }
+}
